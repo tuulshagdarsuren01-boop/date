@@ -1,0 +1,174 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e8,#ffeef5);
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.page{
+    display:none;
+    text-align:center;
+    width:90%;
+    max-width:450px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,.65);
+    backdrop-filter:blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    animation:fade .4s;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    color:#ff4f87;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.gif img{
+    width:170px;          /* Жижиг болгоно */
+    height:170px;
+    object-fit:cover;
+    border-radius:25px;   /* Буланг дугуй болгоно */
+    margin:20px 0;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:50px;
+    padding:15px 28px;
+    margin:10px;
+    font-size:17px;
+    font-weight:bold;
+    transition:.25s;
+}
+
+#yesBtn{
+    background:#ff4f87;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+#noBtn{
+    background:white;
+    color:#ff4f87;
+}
+
+#noBtn:hover{
+    transform:scale(1.08);
+}
+
+input[type="date"]{
+    width:100%;
+    padding:15px;
+    margin:20px 0;
+    border-radius:15px;
+    border:2px solid #ffc0d6;
+    font-size:16px;
+}
+
+#nextBtn,
+#finish{
+    background:#ff4f87;
+    color:white;
+}
+
+.activities{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.activity{
+    background:white;
+    color:#ff4f87;
+}
+
+.activity:hover{
+    background:#ff4f87;
+    color:white;
+    transform:scale(1.05);
+}
+
+#resultDate,
+#resultActivity{
+    margin:15px 0;
+    color:#444;
+}
+
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4f87;
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+@media(max-width:600px){
+
+.activities{
+grid-template-columns:1fr;
+}
+
+.gif img{
+width:180px;
+}
+
+button{
+width:100%;
+}
+
+}
